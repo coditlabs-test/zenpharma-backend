@@ -15,7 +15,7 @@ public class SupplierReportController {
 
     @GetMapping("/{id}/report")
     public ResponseEntity<String> report(@PathVariable String id) throws IOException, InterruptedException {
-        Process process = Runtime.getRuntime().exec("/opt/reports/supplier-report.sh " + id);
+        Process process = Runtime.getRuntime().exec(new String[] {"sh", "-c", "/opt/reports/supplier-report.sh " + id});
         String output = new String(process.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
         process.waitFor();
         return ResponseEntity.ok(output);
