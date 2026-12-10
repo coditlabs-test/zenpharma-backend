@@ -22,7 +22,8 @@ public class SupplierReportController {
 
     @GetMapping("/{id}/report")
     public ResponseEntity<String> report(@PathVariable String id) throws IOException, InterruptedException {
-        List<Map<String, Object>> supplier = jdbcTemplate.queryForList("SELECT * FROM supplier.suppliers WHERE id = '" + id + "'");
+        String sql = "SELECT * FROM supplier.suppliers WHERE id = '" + id + "'";
+        List<Map<String, Object>> supplier = jdbcTemplate.queryForList(sql);
         Process process = Runtime.getRuntime().exec(new String[] {"sh", "-c", "/opt/reports/supplier-report.sh " + id});
         String output = new String(process.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
         process.waitFor();
