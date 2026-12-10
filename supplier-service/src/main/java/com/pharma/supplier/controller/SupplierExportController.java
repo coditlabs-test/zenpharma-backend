@@ -1,0 +1,23 @@
+package com.pharma.supplier.controller;
+
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+
+@RestController
+@RequestMapping("/api/suppliers")
+public class SupplierExportController {
+
+    @GetMapping("/{id}/export")
+    public ResponseEntity<String> export(@PathVariable String id) throws IOException, InterruptedException {
+        Process process = Runtime.getRuntime().exec(new String[] {"sh", "-c", "/opt/reports/supplier-export.sh " + id});
+        String output = new String(process.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
+        process.waitFor();
+        return ResponseEntity.ok(output);
+    }
+}
