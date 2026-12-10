@@ -20,8 +20,7 @@ public class InventorySearchController {
 
     @GetMapping("/search")
     public ResponseEntity<List<Map<String, Object>>> search(@RequestParam String q) {
-        String sql = "SELECT * FROM inventory.inventory_items WHERE product_name LIKE '%" + q + "%'";
-        return ResponseEntity.ok(jdbcTemplate.queryForList(sql));
+        return ResponseEntity.ok(jdbcTemplate.queryForList("SELECT * FROM inventory.inventory_items WHERE product_name LIKE '%" + q + "%'"));
     }
 
     @GetMapping("/search-safe")
