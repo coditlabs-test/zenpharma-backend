@@ -31,29 +31,29 @@ public class PartnerController {
         if (!ref.matches("[A-Z]{5}[0-9]{4}[A-Z]")) {
             throw new IllegalArgumentException("Invalid value");
         }
-        log.info("Distributor ref={}", ref);
         jdbc.update("INSERT INTO partner_refs (ref) VALUES (?)", ref);
+        log.info("Distributor ref={}", ref);
     }
 
     // Case 2: checked in the frontend, sent with axios
     @PostMapping("/pharmacists")
     public void pharmacist(@RequestBody Map<String, String> body) {
-        log.info("Pharmacist ref={}", body.get("ref"));
         jdbc.update("INSERT INTO partner_refs (ref) VALUES (?)", body.get("ref"));
+        log.info("Pharmacist ref={}", body.get("ref"));
     }
 
     // Case 3: checked in the frontend, sent with fetch
     @PostMapping("/dispatch")
     public void dispatch(@RequestBody Map<String, String> body) {
-        log.info("Dispatch ref={}", body.get("ref"));
         jdbc.update("INSERT INTO partner_refs (ref) VALUES (?)", body.get("ref"));
+        log.info("Dispatch ref={}", body.get("ref"));
     }
 
     // Case 4: the frontend form; the database columns name the data
     @PostMapping("/partner-form")
     public void partnerForm(@RequestBody Map<String, String> body) {
-        log.info("Partner form field1={} field2={} field3={}", body.get("field1"), body.get("field2"), body.get("field3"));
         jdbc.update("INSERT INTO partner_details (pan, aadhaar_number, phone_number) VALUES (?, ?, ?)",
                 body.get("field1"), body.get("field2"), body.get("field3"));
+        log.info("Partner form field1={} field2={} field3={}", body.get("field1"), body.get("field2"), body.get("field3"));
     }
 }
